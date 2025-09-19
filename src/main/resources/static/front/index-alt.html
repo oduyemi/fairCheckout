@@ -1,0 +1,67 @@
+<html>
+<head>
+  <title>Title of the document</title>
+</head>
+
+<body>
+    <form onsubmit="iCadPay()" id="payment-form">
+		
+    <input type="text" class="form-control" id="js-firstName" placeholder="Enter First Name" name="firstName" value="Joseph">
+            
+    <input type="text" class="form-control" id="js-lastName" placeholder="Enter Last Name" name="lastName" value="Okonji">
+            
+    <input type="text" class="form-control" id="js-email" placeholder="Enter Email" name="email" value="j.n.okonji@gmail.com">
+   
+    <input type="text" class="form-control" id="js-phone" placeholder="Enter Phone" name="phone" value="08069452749">
+           
+    <input type="text" class="form-control" id="js-narration" placeholder="Enter Narration" name="narration" value="Normal ICD-ISW payment">
+           
+    <input type="text" class="form-control" id="js-amount" placeholder="Enter Amount" name="amount" value="50">
+       
+    <input type="button" onclick="doPaySure()" value="Submit" button class="button"/>
+   </form>
+   
+   
+   <script src="http://localhost:8080/middleware-pay.js"></script>
+   <script>
+     function doPaySure() {
+      const form = document.querySelector("#payment-form");
+      const handler = surePay.setup({
+        key: 'live_YzM1ODg3YzY5MWVjZjFlYzhkOTQxMDU3NmMzM2NlYjc4YzQwYTU1M2ZkZjRmNjI5ZjQzOGQzZmM4ZmY3NzZmYQ', // this is a demo key.  
+        email: form.querySelector('input[name="email"]').value, // customer email 
+        amount: form.querySelector('input[name="amount"]').value, // amount to be processed
+        currency: "NGN", // currency
+        first_name: form.querySelector('input[name="firstName"]').value,
+        last_name: form.querySelector('input[name="lastName"]').value,
+        phone_number: form.querySelector('input[name="phone"]').value, // customer's phone number (optional)
+        customerId: form.querySelector('input[name="email"]').value,
+        ref: ` ${Math.floor((Math.random() * 1000000000) + 1)}`, // generates a pseudo-unique reference. Please replace with a reference you generated. Or remove the line entirely so our API will generate one for you
+        narration: form.querySelector('input[name="narration"]').value,
+        callback_url: 'http://icadpay.com/demo', // specified redirect URL (potional)
+        meta: { // optional parameters
+          consumer_id: "100",
+          item_ref: "fjdjjdjjdjjdj",
+        },
+        callback: (response) => {
+          console.log(response);
+        },
+        onSuccess: (response) => {
+          console.log(response);
+          // alert(`success. transaction ref is ${response.paymentReference}`);
+          // alert('Success');
+        },
+        onError: (response) => {
+          console.log(response);
+          alert('Error');
+        },
+        onClose: () => {
+          console.log('window closed');
+          // alert('window closed');
+        }
+      });
+      handler.openIframe();
+     }
+   </script>
+</body>
+
+</html>
